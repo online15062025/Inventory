@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" type="text/css" href="add_style.css">
+    <link rel="stylesheet" type="text/css" href="chatbot.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">            
+            <div>
+                <div class="sidebar__logo">
+                    <img id="logo" src="https://firebasestorage.googleapis.com/v0/b/digitalsignature-af550.appspot.com/o/files%2Fconsultancy_logo.PNG?alt=media&token=1984e175-c244-4aeb-a9ce-cde59d7f30e8" alt="Logo">
+                    <h2 class="sidebar__logo-header">Migrate Hub</h2>    
+                </div>
+                <ul class="side-nav">
+                    <span class="side-nav__header">Main Menu</span>
+                    <li class="side-nav__item side-nav__item-active" id="my_expenses">
+                        <svg width="22" height="23" viewBox="0 0 22 23" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.23201 3.4202L9.23239 3.41989C10.2108 2.63408 11.7843 2.63834 12.7781 3.42994C12.7783 3.43005 12.7784 3.43015 12.7785 3.43025L18.7784 8.2301C18.7789 8.23054 18.7795 8.23099 18.78 8.23143C19.1189 8.50835 19.4146 8.94381 19.6058 9.44415C19.7968 9.94409 19.8672 10.4662 19.8014 10.8985L18.6475 17.8037C18.6474 17.8042 18.6473 17.8047 18.6472 17.8052C18.4217 19.0989 17.1608 20.1667 15.8585 20.1667H6.1418C4.81982 20.1667 3.58766 19.1252 3.36227 17.8148C3.36221 17.8145 3.36215 17.8142 3.36209 17.8138L2.20746 10.9043L2.20726 10.9032C2.13345 10.4677 2.19947 9.94466 2.39002 9.44498C2.58055 8.94535 2.87982 8.51038 3.22697 8.2334L3.22784 8.2327L9.23201 3.4202ZM11.0001 18.1876C11.6521 18.1876 12.1876 17.652 12.1876 17.0001V14.2501C12.1876 13.5981 11.6521 13.0626 11.0001 13.0626C10.3482 13.0626 9.81263 13.5981 9.81263 14.2501V17.0001C9.81263 17.652 10.3482 18.1876 11.0001 18.1876Z" fill="currentColor" stroke="currentColor"/>
+                        </svg>                       
+                        <span>Dashboard</span>
+                    </li>
+                    
+                    <li class="side-nav__item side-nav__item" id="analyticsWindow">
+                        <svg width="22" height="23" viewBox="0 0 22 23" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.23201 3.4202L9.23239 3.41989C10.2108 2.63408 11.7843 2.63834 12.7781 3.42994C12.7783 3.43005 12.7784 3.43015 12.7785 3.43025L18.7784 8.2301C18.7789 8.23054 18.7795 8.23099 18.78 8.23143C19.1189 8.50835 19.4146 8.94381 19.6058 9.44415C19.7968 9.94409 19.8672 10.4662 19.8014 10.8985L18.6475 17.8037C18.6474 17.8042 18.6473 17.8047 18.6472 17.8052C18.4217 19.0989 17.1608 20.1667 15.8585 20.1667H6.1418C4.81982 20.1667 3.58766 19.1252 3.36227 17.8148C3.36221 17.8145 3.36215 17.8142 3.36209 17.8138L2.20746 10.9043L2.20726 10.9032C2.13345 10.4677 2.19947 9.94466 2.39002 9.44498C2.58055 8.94535 2.87982 8.51038 3.22697 8.2334L3.22784 8.2327L9.23201 3.4202ZM11.0001 18.1876C11.6521 18.1876 12.1876 17.652 12.1876 17.0001V14.2501C12.1876 13.5981 11.6521 13.0626 11.0001 13.0626C10.3482 13.0626 9.81263 13.5981 9.81263 14.2501V17.0001C9.81263 17.652 10.3482 18.1876 11.0001 18.1876Z" fill="currentColor" stroke="currentColor"/>
+                        </svg>                       
+                        <span>Analytics</span>
+                    </li>
+                </ul>
+                    
+
+                <ul class="side-nav">
+                    <span class="side-nav__header">Others</span>
+                    <li class="side-nav__item" id="helpCenterTrigger">
+                        <svg width="22" height="23" viewBox="0 0 22 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11.0002 20.6666C16.0418 20.6666 20.1668 16.5416 20.1668 11.5C20.1668 6.45831 16.0418 2.33331 11.0002 2.33331C5.9585 2.33331 1.8335 6.45831 1.8335 11.5C1.8335 16.5416 5.9585 20.6666 11.0002 20.6666Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11 7.83331V12.4166" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M10.9951 15.1667H11.0034" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>                        
+                        <span>Help &amp; Center</span>
+                    </li>
+                </ul>
+            </div>          
+            
+            <ul class="side-nav" id="logOutBtn">
+                <li class="side-nav__item last-item">
+                    <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8.8999 8.05999C9.2099 4.45999 11.0599 2.98999 15.1099 2.98999H15.2399C19.7099 2.98999 21.4999 4.77999 21.4999 9.24999V15.77C21.4999 20.24 19.7099 22.03 15.2399 22.03H15.1099C11.0899 22.03 9.2399 20.58 8.9099 17.04" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M15.0001 12.5H3.62012" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.85 9.14999L2.5 12.5L5.85 15.85" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>                                       
+                    <span>Log Out</span>
+                </li>
+            </ul>            
+        </nav>
+
+
+        <main class="main-content">
+
+            <div id="myPopup" class="popup">
+                <div class="popup-content">
+                  <span class="close" id="close_btn1">&times;</span>
+                  <h2>Your expense have exceeded your income</h2>
+                  <p>Please check the exceeded amount in the balance field</p>
+                </div>
+              </div>
+              
+            <div class="top-container">
+                <div action="#" class="search">
+                    <svg class="search__icon" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10.5418 19.25C15.3513 19.25 19.2502 15.3512 19.2502 10.5417C19.2502 5.73223 15.3513 1.83337 10.5418 1.83337C5.73235 1.83337 1.8335 5.73223 1.8335 10.5417C1.8335 15.3512 5.73235 19.25 10.5418 19.25Z" stroke="#596780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20.1668 20.1667L18.3335 18.3334" stroke="#596780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>         
+                    <input type="text" class="search__input" placeholder="Search something here">           
+                </div>
+                <div class="user-nav">
+                    <!-- <div class="user-info">                         
+                        <select id="overallStats">
+                            <option value="New">New</option>
+                            <option value="Waiting">Waiting</option>
+                            <option value="On Process">On Process</option>
+                            <option value="Processed">Processed</option>
+                        </select>                      
+                    </div>   -->
+                    <div class="user-info">
+                        <svg class="admin-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 1L3 5V11C3 16.52 6.84 21.74 12 23C17.16 21.74 21 16.52 21 11V5L12 1Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"  />
+                            <circle cx="12" cy="11" r="3" fill="black" />
+                            <path d="M8.5 17C8.5 15.62 10.01 14.5 12 14.5C13.99 14.5 15.5 15.62 15.5 17" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>                          
+                        <span class="user-name">Admin</span>                        
+                    </div>  
+                </div>
+            </div>
+            <div class="bottom-container">
+                <div class="bottom-container__left">
+
+                    <div class="box total-box">
+                        <div class="total-box__left">
+                            <div class="header-container">
+                                <h3 class="section-header">Employees</h3>
+                                <div class="user-info">
+                                    <select id="overallEmployeeStats" class="overallStats">
+                                        <option value="All">All</option>
+                                        <option value="New">New</option>
+                                        <option value="Waiting">Waiting</option>
+                                        <option value="On Process">On Process</option>
+                                        <option value="Processed">Processed</option>
+                                    </select>
+                                </div> 
+                            </div>
+                                <h1 class="price" id="employeesTag">0</h1>
+                            <p>Total number of employees</p>                         
+                        </div>
+                        <div class="total-box__right">
+                            <div class="header-container">
+                                <h3 class="section-header">Employers</h3>   
+                                <div class="user-info">
+                                    <select id="overallEmployerStats" class="overallStats">
+                                        <option value="All">All</option>
+                                        <option value="New">New</option>
+                                        <option value="Waiting">Waiting</option>
+                                        <option value="On Process">On Process</option>
+                                        <option value="Processed">Processed</option>
+                                    </select>
+                                </div>                                                               
+                            </div>
+                            <h1 class="price" id="employersTag">0</h1>                            
+                            <p>Total number of employers</p>
+                        </div>
+                    </div>
+                
+                </div>
+                <div class="bottom-container__right">
+                  <div class="box">
+                      <div class="header-container">
+                          <h3 class="section-header">Contact Request</h3>  
+                                <div class="user-info">
+                                    <select id="overallContactStats" class="overallStats">
+                                        <option value="All">All</option>
+                                        <option value="New">New</option>
+                                        <option value="Waiting">Waiting</option>
+                                        <option value="On Process">On Process</option>
+                                        <option value="Processed">Processed</option>
+                                    </select>
+                                </div>                                                       
+                      </div>
+                      <h1 class="price" id="contactTag">0</span></h1>
+                      <p>Total number of contact request</p>
+
+                  </div>
+
+              </div>
+            </div>
+
+<!-- Chart Start -->
+
+<div id="analyticsModal" class="analytics-modal" style="display:none;">
+  <div class="analytics-dialog" role="dialog" aria-modal="true" aria-label="Analytics">
+    <button class="analytics-close" aria-label="Close analytics">&times;</button>
+
+    <div class="analytics-header">
+      <h2>Analytics</h2>
+      <p class="analytics-sub">Employee / Employer / Contact request breakdown</p>
+    </div>
+
+    <div class="analytics-body">
+      <canvas id="analyticsChartCanvas"></canvas>
+
+      <div class="analytics-values">
+        <div>Employees: <strong id="statEmployees">—</strong></div>
+        <div>Employers: <strong id="statEmployers">—</strong></div>
+        <div>Contact Requests: <strong id="statContacts">—</strong></div>
+        <div class="analytics-total">Total: <strong id="statTotal">—</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Help Center -->
+
+<div id="helpCenterModal" class="help-center-modal">
+  <div class="help-center-content">
+    <span class="help-center-close">&times;</span>
+    <h2>Help Center</h2>
+    <p><strong>Phone:</strong> <a href="tel:+">+91 82489 92453</a></p>
+    <br>
+    <p><strong>Email:</strong> <a href="mailto:harish.ias2013@gmail.com">harish.ias2013@gmail.com</a></p>
+    <p class="help-center-hours">Available: Mon - Fri, 9 AM - 6 PM</p>
+  </div>
+</div>
+
+<!-- Help Center -->
+
+
+<!-- Chart End -->
+            
+            <div class="box transaction-box">
+                <div class="header-container">
+                    <h3 class="section-header">Employee & Employer applications</h3>                                           
+                </div>
+                
+                <table id="transaction_details" class="transaction-history">
+                    <thead>
+                      <tr>
+                        <th>Type</th>
+                        <th>Name</th>
+                        <th>Phone Number</th>
+                        <th>Country</th>
+                        <th>Job Collar</th>
+                        <th>Job</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="transaction_body">
+                    </tbody>
+                  </table>
+            </div>   
+        </main>
+    </div>
+    
+    <!-- <div class="chat-board chatbot chat new trending"></div>
+    <div class="frame-content">
+        <div class="widget-position-right sidebar-position-right onlyBubble" id="chatContainer">
+    
+            <div class="chat no-clip-path chrome moveFromRight-enter-done">
+                <div class="chat-header project-online" style="color: rgb(255, 255, 255); background: linear-gradient(135deg, rgb(42, 39, 218) 0%, rgb(0, 204, 255) 100%);">
+                    <h2 class="oneline"><span>Hi there!</span></h2>
+                    <button class="material-icons exit-chat ripple tidio-1s5t5ku" id="minimize-button" type="button" aria-label="Minimize" style="color: rgb(255, 255, 255);">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" id="ic-minimize">
+                            <path d="M0 0h24v24H0z" fill="none"></path>
+                            <path d="M11.67 3.87L9.9 2.1 0 12l9.9 9.9 1.77-1.77L3.54 12z"></path>
+                        </svg>
+                        <span>Minimize</span>
+                    </button>
+                    <div class="offline-message" style="background-image: linear-gradient(135deg, rgba(42, 39, 218, 0.72) 0%, rgba(0, 204, 255, 0.72) 100%);">
+                        <span class="online"><span>We are online</span></span>
+                    </div>
+                </div>
+                <div id="conversation-group"  role="log">
+                    <div id="messages" aria-live="polite" aria-atomic="false" data-testid="messagesLog">
+                        
+                    </div>
+                    <div id="conversation-scroll">
+                        <div style="top: 0px; height: 55.8952px;"></div>
+                    </div>
+                </div>
+                <div class="input-group ">
+                    <hr>
+                    <div class="drag-active-wrapper footer-input-wrapper">
+                        <textarea id="chat-input" rows="1" placeholder="Hit the buttons to respond" aria-label="New message" data-testid="newMessageTextarea"></textarea>
+                        <button id="SentButton" class="send-icon" title="SentButton" type="button">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" xml:space="preserve">
+                                <path fill="#d7d7d7" d="M12 15c1.66 0 3-1.34 3-3V6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V22h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="chat-button" data-testid="widgetButton" class="chat-closed mobile-size__medium">
+            <div class="buttonWave"></div>
+            <button type="button"
+                    id="button-body"
+                    data-testid="widgetButtonBody"
+                    class="chrome"
+                    tabindex="0"
+                    aria-label="Open chat widget"
+                    style="background: linear-gradient(135deg, rgb(42, 39, 218), rgb(0, 204, 255)); box-shadow: rgba(0, 77, 255, 0.5) 0px 4px 24px;">
+                <i class="material-icons type1 for-closed active" style="color: rgb(255, 255, 255);">
+                    <svg id="ic_bubble" fill="#FFFFFF" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"></path>
+                        <path d="M0 0h24v24H0z" fill="none"></path>
+                    </svg>
+                </i>
+            </button>
+        </div>
+    </div> -->
+
+
+    <!-- Modal Container -->
+<div id="jobSeekerModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" id="close_btn">&times;</span>
+        <!-- Employee Form -->
+<form id="applicationForm">
+    <h3>Employee Form</h3>
+
+    <div class="form-row">
+        <div>
+            <label for="employeeName">Full Name</label>
+            <input id="employeeName" placeholder="Full Name">
+        </div>
+        <div>
+            <label for="employeeEmailAddress">Email Address</label>
+            <input id="employeeEmailAddress" type="email" placeholder="Email">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div>
+            <label for="employeePhoneNumber">Phone Number</label>
+            <input id="employeePhoneNumber" type="tel" placeholder="Phone">
+        </div>
+        <div>
+            <label for="employeePreferredCountry">Preferred Country</label>
+            <select id="employeePreferredCountry">
+                <option value="">Preferred Country</option>
+                <option value="uae">UAE</option>
+                <option value="qatar">Qatar</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div>
+            <label for="employeeJobTitle">Job Title</label>
+            <input id="employeeJobTitle" placeholder="Job Title">
+        </div>
+        <div>
+            <label for="employeeYearsOfExperience">Years of Experience</label>
+            <input id="employeeYearsOfExperience" type="number" placeholder="Years of Experience">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div>
+            <label for="collarType">Collar Type</label>
+            <select id="collarType">
+                <option value="">Collar Type</option>
+                <option value="white">White Collar</option>
+                <option value="grey">Grey Collar</option>
+            </select>
+        </div>
+        <div>
+            <label for="jobRole">Job Role</label>
+            <select id="jobRole">
+                <option value="">Job Role</option>
+                <option value="developer">Developer</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="full-width">
+            <label for="employeeJobDescription">Job Description</label>
+            <textarea id="employeeJobDescription" placeholder="Description"></textarea>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="radio-group">
+            <p id="passportStatus">Passport Status</p>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div>
+            <button type="button" id="downloadPassportBtn">Download Resume</button>
+        </div>
+        <div>
+            <button type="button" id="downloadSupportFileBtn">Download Support File</button>
+        </div>
+    </div>
+</form>
+
+<!-- Employer Form -->
+<form id="employerForm" style="display: none;">
+    <h3>Employer Form</h3>
+
+    <div class="form-row">
+        <div>
+            <label for="companyName">Company Name</label>
+            <input id="companyName" placeholder="Company Name">
+        </div>
+        <div>
+            <label for="companyContactPerson">Contact Person</label>
+            <input id="companyContactPerson" placeholder="Contact Person">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div>
+            <label for="companyEmail">Email Address</label>
+            <input id="companyEmail" type="email" placeholder="Email">
+        </div>
+        <div>
+            <label for="companyContactNumber">Phone Number</label>
+            <input id="companyContactNumber" type="tel" placeholder="Phone">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div>
+            <label for="companyLocation">Location</label>
+            <select id="companyLocation">
+                <option value="">Location</option>
+                <option value="uae">UAE</option>
+            </select>
+        </div>
+        <div>
+            <label for="EmployercollarType">Collar Type</label>
+            <select id="EmployercollarType">
+                <option value="">Collar</option>
+                <option value="white">White</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div>
+            <label for="EmployerjobRole">Job Role</label>
+            <select id="EmployerjobRole">
+                <option value="">Role</option>
+                <option value="technician">Technician</option>
+            </select>
+        </div>
+        <div>
+            <label for="companyPositionTitle">Position Title</label>
+            <input id="companyPositionTitle" placeholder="Position Title">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div>
+            <label for="companyNoPositions">Number of Positions</label>
+            <input id="companyNoPositions" type="number" placeholder="No of Positions">
+        </div>
+        <div class="empty"></div>
+    </div>
+
+    <div class="form-row">
+        <div class="full-width">
+            <label for="companyJobDescription">Job Description</label>
+            <textarea id="companyJobDescription" placeholder="Job Description"></textarea>
+        </div>
+    </div>
+</form>
+
+<!-- Contact Form -->
+<form id="contactForm" style="display: none;">
+    <h3>Contact Form</h3>
+
+    <div class="form-row">
+        <div>
+            <label for="contactUserName">First Name</label>
+            <input id="contactUserName" placeholder="First Name">
+        </div>
+        <div>
+            <label for="contactLastName">Last Name</label>
+            <input id="contactLastName" placeholder="Last Name">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div>
+            <label for="contactUserEmail">Email Address</label>
+            <input id="contactUserEmail" type="email" placeholder="Email">
+        </div>
+        <div>
+            <label for="contactUserNumber">Phone Number</label>
+            <input id="contactUserNumber" type="tel" placeholder="Phone">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div>
+            <label for="requestCollarType">Collar Type</label>
+            <select id="requestCollarType">
+                <option value="">Collar</option>
+                <option value="white">White</option>
+            </select>
+        </div>
+        <div>
+            <label for="requestJobRole">Job Role</label>
+            <select id="requestJobRole">
+                <option value="">Job Role</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="full-width">
+            <label for="contactUserRequirements">Requirements</label>
+            <textarea id="contactUserRequirements" placeholder="Requirements"></textarea>
+        </div>
+    </div>
+</form>
+
+        
+    </div>
+</div>
+
+    <script type="importmap">
+        {
+          "imports": {
+            "@google/generative-ai": "https://esm.run/@google/generative-ai"
+          }
+        }
+    </script>
+    <script type="module">
+
+            let cloudFileIndex,
+            employeeAll=0,
+            employeeNew=0,
+            employeeWaiting=0,
+            employeeOnProcess=0,
+            employeeProcessed=0,
+
+            employerAll=0,
+            employerNew=0,
+            employerWaiting=0,
+            employerOnProcess=0,
+            employerProcessed=0,
+
+            contactAll=0,
+            contactNew=0,
+            contactWaiting=0,
+            contactOnProcess=0,
+            contactProcessed=0
+
+        import { GoogleGenerativeAI } from "@google/generative-ai";
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import {getDatabase,set,get,update,remove,ref,child} from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
+    
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+            apiKey: "AIzaSyC_22-rPogJH0swpv-P6KdnrvoRI7G3rI0",
+            authDomain: "test-74627.firebaseapp.com",
+            databaseURL: "https://test-74627-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "test-74627",
+            storageBucket: "test-74627.firebasestorage.app",
+            messagingSenderId: "383560998630",
+            appId: "1:383560998630:web:5299afe3b0030b0ba96527",
+            measurementId: "G-XECWET75WS"
+        };
+    
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase();
+        let prev = 0;
+        let changeFlag = 0;
+
+        let overallContactStats = document.getElementById("overallContactStats")
+        let overallEmployerStats = document.getElementById("overallEmployerStats")
+        let overallEmployeeStats = document.getElementById("overallEmployeeStats")
+
+        let employeesTag = document.getElementById("employeesTag")
+        let contactTag = document.getElementById("contactTag")
+        let employersTag = document.getElementById("employersTag")
+
+
+        let logOutBtn = document.getElementById('logOutBtn')
+
+
+        function initializeStatValues(){
+            employeeAll=0,
+            employeeNew=0,
+            employeeWaiting=0,
+            employeeOnProcess=0,
+            employeeProcessed=0,
+
+            employerAll=0,
+            employerNew=0,
+            employerWaiting=0,
+            employerOnProcess=0,
+            employerProcessed=0,
+
+            contactAll=0,
+            contactNew=0,
+            contactWaiting=0,
+            contactOnProcess=0,
+            contactProcessed=0
+        }
+
+        overallContactStats.addEventListener('change',function(){
+            console.log(this.value)
+            let userSelectedValue = this.value;
+            if (userSelectedValue == "New") {
+                contactTag.innerText = contactNew
+            } else if (userSelectedValue == "Waiting") {
+                contactTag.innerText = contactWaiting
+            } else if (userSelectedValue == "On Process") {
+                contactTag.innerText = contactOnProcess
+            } else if (userSelectedValue == "Processed") {
+                contactTag.innerText = contactProcessed
+            } else { // All
+                contactTag.innerText = contactAll
+            }
+        })
+
+        overallEmployerStats.addEventListener('change',function(){
+            console.log(this.value)
+            let userSelectedValue = this.value;
+            if (userSelectedValue == "New") {
+                employersTag.innerText = employerNew
+            } else if (userSelectedValue == "Waiting") {
+                employersTag.innerText = employerWaiting
+            } else if (userSelectedValue == "On Process") {
+                employersTag.innerText = employerOnProcess
+            } else if (userSelectedValue == "Processed") {
+                employersTag.innerText = employerProcessed
+            } else { // All
+                employersTag.innerText = employerAll
+            }
+        })       
+        
+        overallEmployeeStats.addEventListener('change',function(){
+            console.log(this.value)
+            let userSelectedValue = this.value;
+            if (userSelectedValue == "New") {
+                employeesTag.innerText = employeeNew
+            } else if (userSelectedValue == "Waiting") {
+                employeesTag.innerText = employeeWaiting
+            } else if (userSelectedValue == "On Process") {
+                employeesTag.innerText = employeeOnProcess
+            } else if (userSelectedValue == "Processed") {
+                employeesTag.innerText = employeeProcessed
+            } else { // All
+                employeesTag.innerText = employeeAll
+            }
+        })
+
+        function appendTableRow(tableBodyId, rowData, index) {
+            const tableBody = document.getElementById(tableBodyId);
+            if (!tableBody) {
+                console.error(`Table body with ID '${tableBodyId}' not found!`);
+                return;
+            }
+
+            const row = document.createElement("tr");
+
+            rowData.forEach((cellData) => {
+                const cell = document.createElement("td");
+                cell.textContent = cellData;
+                row.appendChild(cell);
+            });
+
+            const dropdownCell = document.createElement("td");
+
+            const statusBtn = document.createElement("select");
+
+            const statusOptions = ["New", "Waiting", "On Process", "Processed"];
+            statusOptions.forEach((status) => {
+                const option = document.createElement("option");
+                option.value = status;
+                option.textContent = status;
+                statusBtn.appendChild(option);
+            });
+
+            dropdownCell.appendChild(statusBtn);
+            row.appendChild(dropdownCell);
+
+            tableBody.appendChild(row);
+        }
+
+            let tableData = [];
+
+        // Modified pushDataToUI (append to tableData instead of direct DOM)
+        function pushDataToUI(objMap, index){
+            let mode = objMap.get("mode");
+            let row = [];
+
+            if(mode == "employer"){
+                row = [
+                    objMap.get("CompanyName"),   
+                    objMap.get("CompanyContactPerson"),        
+                    objMap.get("CompanyPhone"),          
+                    objMap.get("CompanyCountry"),
+                    objMap.get("CompanyCollarType"),
+                    objMap.get("CompanyJobType"),
+                    objMap.get("state") ,
+                    index
+
+                ];
+            } else if(mode == "employee"){
+                row = [
+                    "Employee",   
+                    objMap.get("name"),        
+                    objMap.get("phone"),          
+                    objMap.get("country"),
+                    objMap.get("collar"),
+                    objMap.get("jobType"),
+                    objMap.get("state") ,
+                    index
+                ];
+            } else {
+                row = [
+                    "Contact",   
+                    objMap.get("name"),        
+                    objMap.get("phone"),          
+                    "None",
+                    objMap.get("collar"),
+                    objMap.get("jobType"),
+                    objMap.get("state") ,
+                    index
+                ];
+            }
+
+            tableData.push(row);
+            renderFilteredTable();
+        }
+
+        let cellTextValue ;
+
+        // Render table rows based on current filter criteria
+        function renderFilteredTable() {
+
+            let currentSelectedEmployeeStat = document.getElementById("overallEmployeeStats").value
+            let currentSelectedEmployerStat = document.getElementById("overallEmployerStats").value
+            let currentSelectedContactStat = document.getElementById("overallContactStats").value
+
+            if (currentSelectedEmployeeStat == "All") {
+                employeesTag.innerText = employeeAll
+            } else if (currentSelectedEmployeeStat == "Waiting") {
+                employeesTag.innerText = employeeWaiting
+            } else if (currentSelectedEmployeeStat == "On Process") {
+                employeesTag.innerText = employeeOnProcess
+            } else if (currentSelectedEmployeeStat == "Processed") {
+                employeesTag.innerText = employeeProcessed
+            } else {
+                employeesTag.innerText = employeeNew
+            }
+
+            if (currentSelectedEmployerStat == "All") {
+                employersTag.innerText = employerAll
+            } else if (currentSelectedEmployeeStat == "Waiting") {
+                employersTag.innerText = employerWaiting
+            } else if (currentSelectedEmployeeStat == "On Process") {
+                employersTag.innerText = employerOnProcess
+            } else if (currentSelectedEmployeeStat == "Processed") {
+                employersTag.innerText = employerProcessed
+            } else {
+                employersTag.innerText = employerNew
+            }
+
+            if (currentSelectedContactStat == "All") {
+                contactTag.innerText = contactAll
+            } else if (currentSelectedEmployeeStat == "Waiting") {
+                contactTag.innerText = contactWaiting
+            } else if (currentSelectedEmployeeStat == "On Process") {
+                contactTag.innerText = contactOnProcess
+            } else if (currentSelectedEmployeeStat == "Processed") {
+                contactTag.innerText = contactProcessed
+            } else {
+                contactTag.innerText = contactNew
+            }
+        
+            const tbody = document.getElementById("transaction_body");
+            tbody.innerHTML = "";
+
+            const searchValue = document.querySelector(".search__input").value.toLowerCase();
+            const columnFilters = Array.from(document.querySelectorAll(".column-filter")).map(input => input.value.toLowerCase());
+
+            tableData.forEach(row => {
+                const matchesSearch = row.some(col => col.toLowerCase().includes(searchValue));
+                const matchesColumnFilters = columnFilters.every((filter, index) => {
+                    return !filter || row[index].toLowerCase().includes(filter);
+                });
+
+                if (matchesSearch && matchesColumnFilters) {
+                    const tr = document.createElement("tr");
+                    row.forEach((cellText, i) => {
+                        const td = document.createElement("td");
+                        if((i!=7) && (i!=6)){
+                            td.textContent = cellText;
+                            tr.appendChild(td);
+                        }else if(i==6){
+                            td.innerHTML = `&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cellText}`;
+                            tr.appendChild(td);
+                        }
+                        else{
+                            tr.setAttribute("id",`row${cellText}`)
+                            cellTextValue = cellText
+                        }
+                        // Add dropdown for status
+                    });
+
+                    const dropdownCell = document.createElement("td");
+                    const statusBtn = document.createElement("select");
+                    ["Status", "New", "Waiting", "On Process", "Processed"].forEach(status => {
+                        const option = document.createElement("option");
+                        option.value = status;
+                        option.textContent = status;
+                        statusBtn.appendChild(option);
+                    });
+                    statusBtn.setAttribute("id",`select${cellTextValue}`)
+                    dropdownCell.appendChild(statusBtn);
+                    tr.appendChild(dropdownCell);
+                    tbody.appendChild(tr);
+                }
+            });
+        }
+
+        function setupColumnFilters() {
+            const table = document.getElementById("transaction_details");
+            const thead = table.querySelector("thead");
+            const filterRow = document.createElement("tr");
+
+            const columnCount = thead.querySelectorAll("th").length;
+
+            // Define job options based on collar type
+            const jobOptions = {
+                grey: [
+                    "Technicians (Mechanical, Electrical, HVAC, etc.)",
+                    "Drivers (Light / Heavy Vehicles)",
+                    "Electricians",
+                    "Plumbers",
+                    "CNC Operators",
+                    "Welders",
+                    "Machine Operators",
+                    "Factory Line Supervisors",
+                    "Healthcare Assistants",
+                    "Logistics Coordinators"
+                ],
+                white: [
+                    "IT Professionals",
+                    "Engineers",
+                    "Accountants",
+                    "Admin Executives",
+                    "HR",
+                    "Recruiters",
+                    "Customer Support (Non-voice / voice)",
+                    "Supervisors",
+                    "Managers",
+                    "Marketing",
+                    "Sales Executives",
+                    "Teachers",
+                    "Trainers"
+                ]
+            };
+
+            let jobSelect; // reference to job filter for dynamic update
+
+            for (let i = 0; i < columnCount-1; i++) {
+                const th = document.createElement("th");
+
+                if (i === 3) { // Country dropdown
+                    const select = document.createElement("select");
+                    select.classList.add("column-filter");
+                    select.innerHTML = `
+                        <option value="">All</option>
+                        <option value="uae">UAE</option>
+                        <option value="saudi">Saudi Arabia</option>
+                        <option value="qatar">Qatar</option>
+                        <option value="oman">Oman</option>
+                        <option value="kuwait">Kuwait</option>
+                    `;
+                    select.addEventListener("change", renderFilteredTable);
+                    th.appendChild(select);
+
+                } else if (i === 4) { // Job Collar dropdown
+                    const select = document.createElement("select");
+                    select.classList.add("column-filter");
+                    select.innerHTML = `
+                        <option value="">All</option>
+                        <option value="white">White Collar</option>
+                        <option value="grey">Grey Collar</option>
+                    `;
+                    select.addEventListener("change", (e) => {
+                        updateJobDropdown(e.target.value);
+                        renderFilteredTable();
+                    });
+                    th.appendChild(select);
+
+                } else if (i === 5) { // Job dropdown, populated dynamically
+                    jobSelect = document.createElement("select");
+                    jobSelect.classList.add("column-filter");
+                    jobSelect.innerHTML = `<option value="">All</option>`;
+                    jobSelect.addEventListener("change", renderFilteredTable);
+                    th.appendChild(jobSelect);
+
+                } else if (i === 6) { // Country dropdown
+                    const select = document.createElement("select");
+                    select.classList.add("column-filter");
+                    select.innerHTML = `
+                        <option value="">All</option>
+                        <option value="new">New</option>
+                        <option value="waiting">Waiting</option>
+                        <option value="onprocess">On Process</option>
+                        <option value="processed">Processed</option>
+                    `;
+                    select.addEventListener("change", renderFilteredTable);
+                    th.appendChild(select);
+
+                } else {
+                    // Default text input filter
+                    const input = document.createElement("input");
+                    input.type = "text";
+                    input.classList.add("column-filter");
+                    input.placeholder = "Filter...";
+                    input.addEventListener("input", renderFilteredTable);
+                    th.appendChild(input);
+                }
+
+                filterRow.appendChild(th);
+            }
+
+            thead.appendChild(filterRow);
+
+            // Helper function to update Job dropdown based on selected Collar
+            function updateJobDropdown(collarType) {
+                jobSelect.innerHTML = `<option value="">All Jobs</option>`;
+                if (jobOptions[collarType]) {
+                    jobOptions[collarType].forEach(job => {
+                        const option = document.createElement("option");
+                        option.value = job;
+                        option.textContent = job;
+                        jobSelect.appendChild(option);
+                    });
+                }
+            }
+        }
+
+
+        // Attach global search event listener
+        document.querySelector(".search__input").addEventListener("input", renderFilteredTable);
+
+        // Setup filters on load
+        window.addEventListener("DOMContentLoaded", setupColumnFilters);
+
+        function fetchIndexFromCloud() {
+            const dbref = ref(db)
+
+            get(child(dbref,'Index/')).then((snapshot)=>{
+                if(snapshot.exists()){
+                    let indexValue = snapshot.val().Value;
+                    console.log(`The index value is ${indexValue}`)
+                    fetchDetailsFromCloud(indexValue)
+                }else{
+                    alert("Contact Admin");
+                }
+            }).catch((error)=>{
+                alert("No Connection - 1");
+            });
+        }
+
+        function fetchDataForPopUpWindow(index){
+            const dbref = ref(db)
+
+            get(child(dbref,`Data/${index}`)).then((snapshot)=>{
+                if(snapshot.exists()){
+                    let dataMode = snapshot.val().mode;
+                    let dataState = snapshot.val().state;
+
+                    if (dataMode == "employer") {
+
+                        let companyName = snapshot.val().CompanyName;
+                        let companyEmail = snapshot.val().CompanyEmail;
+                        let companyContactNumber = snapshot.val().CompanyPhone;
+                        let companyLocation = snapshot.val().CompanyCountry;
+                        let employerJobTitle = snapshot.val().CompanyJobTitle;
+                        let employerNoOfPositions = snapshot.val().CompanyNoofPositions;
+                        let employerCollarValue = snapshot.val().CompanyCollarType;
+                        let employerJobTypeValue = snapshot.val().CompanyJobType;
+                        let companyContactPerson = snapshot.val().CompanyContactPerson;
+                        let employerJobDescription = snapshot.val().CompanyJobDescription;
+
+                        openFormPopup("employer", {
+                            companyName: companyName,
+                            companyContactPerson: companyContactPerson,
+                            companyEmail: companyEmail,
+                            companyContactNumber: companyContactNumber,
+                            companyLocation: companyLocation,
+                            EmployercollarType: employerCollarValue,
+                            EmployerjobRole: employerJobTypeValue,
+                            companyPositionTitle: employerJobTitle,
+                            companyNoPositions: employerNoOfPositions,
+                            companyJobDescription: employerJobDescription
+                        });
+
+                        
+                    } else if (dataMode == "employee") {
+
+                        let employeeName = snapshot.val().name;
+                        let employeeEmail = snapshot.val().email;
+                        let employeePhone = snapshot.val().phone;
+                        let employeeCountry = snapshot.val().country;
+                        let employeeJobTitle = snapshot.val().title;
+                        let employeeYrsExp = snapshot.val().exp;
+                        let employeeCollar = snapshot.val().collar;
+                        let employeeJobType = snapshot.val().jobType;
+                        let employeeJobDescription = snapshot.val().description;
+                        let userPassportState = snapshot.val().passport;
+
+                        openFormPopup("employee", {
+                            employeeName: employeeName,
+                            employeeEmailAddress: employeeEmail,
+                            employeePhoneNumber: employeePhone,
+                            employeePreferredCountry: employeeCountry,
+                            employeeJobTitle: employeeJobTitle,
+                            employeeYearsOfExperience: employeeYrsExp,
+                            collarType: employeeCollar,
+                            jobRole: employeeJobType,
+                            employeeJobDescription: employeeJobDescription,
+                            passportIncluded: userPassportState 
+                        });
+
+                    } else { 
+
+                        let userName = snapshot.val().name;
+                        let lastName = snapshot.val().lastname;
+                        let userEmail = snapshot.val().email;
+                        let userNumber = snapshot.val().phone;
+                        let CollarType = snapshot.val().collar;
+                        let JobRole = snapshot.val().jobType;
+                        let UserRequirements = snapshot.val().description;
+                        
+                        openFormPopup("contact", {
+                            contactUserName: userName,
+                            contactLastName: lastName,
+                            contactUserEmail: userEmail,
+                            contactUserNumber: userNumber,
+                            requestCollarType: CollarType,
+                            requestJobRole: JobRole,
+                            contactUserRequirements: UserRequirements
+                        });
+
+                    }
+                }else{
+                    alert("Contact Admin for update state");
+                }
+            }).catch((error)=>{
+                alert("No Connection to update the state");
+            });
+        }
+
+        function rowListener() {
+            for (let i = 0; i < prev; i++) {
+                const row = document.getElementById(`row${i}`);
+                const selectEl = document.getElementById(`select${i}`);
+
+                if (row && !row.dataset.listenerAttached) {
+                    row.addEventListener('click', (event) => {
+                        // Check if the click target is NOT the select element
+                        if (event.target !== selectEl) {
+                            console.log(`Clicked row index ${i}`);
+                            cloudFileIndex = i
+                            fetchDataForPopUpWindow(i)
+                        }
+                    });
+
+                    row.dataset.listenerAttached = "true"; // mark as handled
+                }
+            }
+        }
+
+        function reconstructFile(index, fileType) {
+            console.log(`The file type is ${fileType}`)
+            let filePath
+            if (fileType == "Resume"){
+                filePath = `${fileType}/${index}/UserResume`;
+            } else{
+                filePath = `${fileType}/${index}/File`;
+            }
+
+            get(ref(db, filePath)).then((snapshot) => {
+                if (snapshot.exists()) {
+                    let fileObj = snapshot.val();
+                    let byteCharacters = atob(fileObj.fileData); // decode Base64 → binary
+                    let byteNumbers = new Array(byteCharacters.length);
+
+                    for (let i = 0; i < byteCharacters.length; i++) {
+                        byteNumbers[i] = byteCharacters.charCodeAt(i);
+                    }
+
+                    let byteArray = new Uint8Array(byteNumbers);
+                    let blob = new Blob([byteArray], { type: fileObj.fileType });
+
+                    // Trigger download
+                    let link = document.createElement("a");
+                    link.href = URL.createObjectURL(blob);
+                    link.download = fileObj.fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                } else {
+                    alert("No file found with this name.");
+                }
+            }).catch((error) => {
+                alert("Error retrieving file: " + error);
+            });
+        }
+        
+        document.getElementById("downloadPassportBtn").addEventListener('click',()=>{
+            let type = "Resume"
+            reconstructFile(cloudFileIndex, type)
+        })
+
+        document.getElementById("downloadSupportFileBtn").addEventListener('click',()=>{
+            let type = "SupportFile"
+            reconstructFile(cloudFileIndex, type)
+        })
+
+        function clearAllRows(){
+            const table = document.getElementById("transaction_details");
+
+            if (table) {
+                const tbody = table.querySelector("tbody");
+                if (tbody) {
+                    tbody.innerHTML = ""; // This removes all rows inside tbody, keeps thead untouched
+                    console.log("All rows deleted (thead preserved).");
+                } else {
+                    console.warn("No <tbody> found in the table.");
+                }
+            }
+            changeFlag = 0
+            tableData = []
+        }
+
+        function updateUIState(index, value){
+            let tableRow = document.getElementById(`row${index}`)
+            let rows = tableRow.getElementsByTagName('td')
+            rows[6].innerHTML = `&nbsp;&nbsp;&nbsp;${value}`;
+            console.log(`UI state updated`)
+            clearAllRows()
+        }
+
+        function pushUpdatedState(index, newValue){
+            const dbref = ref(db)
+
+            get(child(dbref,`Data/${index}`)).then((snapshot)=>{
+                if(snapshot.exists()){
+                    let dataMode = snapshot.val().mode;
+                    let dataState = snapshot.val().state;
+
+                    if (dataMode == "employer") {
+
+                        let companyName = snapshot.val().CompanyName;
+                        let companyEmail = snapshot.val().CompanyEmail;
+                        let companyContactNumber = snapshot.val().CompanyPhone;
+                        let companyLocation = snapshot.val().CompanyCountry;
+                        let employerJobTitle = snapshot.val().CompanyJobTitle;
+                        let employerNoOfPositions = snapshot.val().CompanyNoofPositions;
+                        let employerCollarValue = snapshot.val().CompanyCollarType;
+                        let employerJobTypeValue = snapshot.val().CompanyJobType;
+                        let companyContactPerson = snapshot.val().CompanyContactPerson;
+                        let employerJobDescription = snapshot.val().CompanyJobDescription;
+
+                        set(ref(db,`Data/${index}`),{
+                            mode : dataMode,
+                            CompanyName : companyName,
+                            CompanyEmail :companyEmail,
+                            CompanyPhone : companyContactNumber,
+                            CompanyCountry : companyLocation,
+                            CompanyJobTitle : employerJobTitle,
+                            CompanyNoofPositions : employerNoOfPositions,
+                            CompanyCollarType : employerCollarValue,
+                            CompanyJobType : employerJobTypeValue,
+                            CompanyContactPerson : companyContactPerson,
+                            CompanyJobDescription : employerJobDescription,
+                            state : newValue
+                        }).then(()=>{
+                            console.log(`State pushed successfully!!`) 
+                                     
+                        }).catch((error)=>{
+                            console.log("Check your Network Connection for employer state update")
+                        }); 
+
+                    } else if (dataMode == "employee") {
+
+                        let employeeName = snapshot.val().name;
+                        let employeeEmail = snapshot.val().email;
+                        let employeePhone = snapshot.val().phone;
+                        let employeeCountry = snapshot.val().country;
+                        let employeeJobTitle = snapshot.val().title;
+                        let employeeYrsExp = snapshot.val().exp;
+                        let employeeCollar = snapshot.val().collar;
+                        let employeeJobType = snapshot.val().jobType;
+                        let employeeJobDescription = snapshot.val().description;
+                        let userPassportState = snapshot.val().passport;
+
+                        set(ref(db,`Data/${index}`),{
+                            mode : dataMode,
+                            state : newValue,
+                            name : employeeName,
+                            email : employeeEmail,
+                            phone : employeePhone,
+                            country : employeeCountry,
+                            title : employeeJobTitle,
+                            exp : employeeYrsExp,
+                            collar : employeeCollar,
+                            jobType : employeeJobType,
+                            description : employeeJobDescription,
+                            passport : userPassportState
+                        }).then(()=>{
+                            console.log(`State pushed successfully!!`)  
+                                          
+                        }).catch((error)=>{
+                            console.log("Check your Network Connection for employee state update")
+                        }); 
+
+                    } else { // Details from Contact form
+
+                        let userName = snapshot.val().name;
+                        let lastName = snapshot.val().lastname;
+                        let userEmail = snapshot.val().email;
+                        let userNumber = snapshot.val().phone;
+                        let CollarType = snapshot.val().collar;
+                        let JobRole = snapshot.val().jobType;
+                        let UserRequirements = snapshot.val().description;
+
+                        set(ref(db,`Data/${index}`),{
+                            mode : dataMode,
+                            state : newValue,
+                            name : userName,
+                            lastname : lastName,
+                            email : userEmail,
+                            phone : userNumber,
+                            collar : CollarType,
+                            jobType : JobRole,
+                            description : UserRequirements
+                        }).then(()=>{
+                            console.log(`State pushed successfully!!`)    
+                                        
+                        }).catch((error)=>{
+                            console.log("Check your Network Connection for contact state update")
+                        }); 
+
+                    }
+                }else{
+                    alert("Contact Admin for update state");
+                }
+            }).catch((error)=>{
+                alert("No Connection to update the state");
+            });
+            updateUIState(index, newValue) 
+        }
+
+        function selectListener() {
+            for (let i = 0; i < prev; i++) {
+                const row = document.getElementById(`select${i}`);
+                if (row && !row.dataset.listenerAttached) {
+                    row.addEventListener('change', () => {
+                        console.log(`The new state value of select index ${i} is ${row.value}`)
+                        pushUpdatedState(i,row.value)
+                    });
+                    row.dataset.listenerAttached = "true"; // mark as handled
+                }
+            }
+        }
+        
+        function fetchData(index) {
+            const dbref = ref(db);
+
+            try {
+                const dbref = ref(db)
+
+                get(child(dbref,`Data/${index}`)).then((snapshot)=>{
+                    if(snapshot.exists()){
+                        let dataMap = new Map();
+                        let dataMode = snapshot.val().mode;
+                        let dataState = snapshot.val().state;
+                        dataMap.set('index',index)
+                        dataMap.set('mode',dataMode)
+                        dataMap.set('state',dataState)
+                        console.log(`The mode is ${dataMap.get("mode")}`)
+
+                        if (dataMode == "employer") {
+                            employerAll = employerAll + 1
+
+                            employersTag.innerText = employerAll
+                            
+                            if (dataState == "New") {
+                                employerNew = employerNew + 1
+                            } else if (dataState == "Waiting") {
+                                employerWaiting = employerWaiting + 1
+                            } else if (dataState == "On Process") {
+                                employerOnProcess = employerOnProcess + 1
+                            } else if (dataState == "Processed") {
+                                employerProcessed = employerProcessed + 1
+                            }
+                        } else if (dataMode == "employee") {
+                            
+                            employeeAll = employeeAll + 1
+
+                            employeesTag.innerText = employeeAll
+                            
+                            if (dataState == "New") {
+                                
+                                employeeNew = employeeNew + 1
+                            } else if (dataState == "Waiting") {
+                                employeeWaiting = employeeWaiting + 1
+                            } else if (dataState == "On Process") {
+                                employeeProcessed = employeeOnProcess + 1
+                            } else if (dataState == "Processed") {
+                                employeeProcessed = employeeProcessed + 1
+                            }
+                        } else {
+                            contactAll = contactAll + 1
+                            contactTag.innerText =  contactAll
+                            if (dataState == "New") {
+                                contactNew = contactNew + 1
+                            } else if (dataState == "Waiting") {
+                                contactWaiting = contactWaiting + 1
+                            } else if (dataState == "On Process") {
+                                contactOnProcess = contactOnProcess + 1
+                            } else if (dataState == "Processed") {
+                                contactProcessed = contactProcessed + 1
+                            }
+                        }
+
+                        if(dataMode == "employer"){  
+
+                            let companyName = snapshot.val().CompanyName;
+                            let companyEmail = snapshot.val().CompanyEmail;
+                            let companyContactNumber = snapshot.val().CompanyPhone;
+                            let companyLocation = snapshot.val().CompanyCountry;
+                            let employerJobTitle = snapshot.val().CompanyJobTitle;
+                            let employerNoOfPositions = snapshot.val().CompanyNoofPositions;
+                            let employerCollarValue = snapshot.val().CompanyCollarType;
+                            let employerJobTypeValue = snapshot.val().CompanyJobType;
+                            let companyContactPerson = snapshot.val().CompanyContactPerson;
+                            let employerJobDescription = snapshot.val().CompanyJobDescription;
+
+                            dataMap.set('CompanyName', companyName);
+                            dataMap.set('CompanyEmail', companyEmail);
+                            dataMap.set('CompanyPhone', companyContactNumber);
+                            dataMap.set('CompanyCountry', companyLocation);
+                            dataMap.set('CompanyJobTitle', employerJobTitle);
+                            dataMap.set('CompanyNoofPositions', employerNoOfPositions);
+                            dataMap.set('CompanyCollarType', employerCollarValue);
+                            dataMap.set('CompanyJobType', employerJobTypeValue);
+                            dataMap.set('CompanyContactPerson', companyContactPerson);
+                            dataMap.set('CompanyJobDescription', employerJobDescription);
+
+                            pushDataToUI(dataMap, index)
+
+                        }else if (dataMode == "employee"){
+
+                            let employeeName = snapshot.val().name;
+                            let employeeEmail = snapshot.val().email;
+                            let employeePhone = snapshot.val().phone;
+                            let employeeCountry = snapshot.val().country;
+                            let employeeJobTitle = snapshot.val().title;
+                            let employeeYrsExp = snapshot.val().exp;
+                            let employeeCollar = snapshot.val().collar;
+                            let employeeJobType = snapshot.val().jobType;
+                            let employeeJobDescription = snapshot.val().description;
+                            let userPassportState = snapshot.val().passport;
+
+                            dataMap.set('name', employeeName);
+                            dataMap.set('email', employeeEmail);
+                            dataMap.set('phone', employeePhone);
+                            dataMap.set('country', employeeCountry);
+                            dataMap.set('title', employeeJobTitle);
+                            dataMap.set('exp', employeeYrsExp);
+                            dataMap.set('collar', employeeCollar);
+                            dataMap.set('jobType', employeeJobType);
+                            dataMap.set('description', employeeJobDescription);
+                            dataMap.set('passport', userPassportState);
+
+                            pushDataToUI(dataMap, index)
+
+                        }else{ // Details from Contact form
+
+                            let userName = snapshot.val().name;
+                            let lastName = snapshot.val().lastname;
+                            let userEmail = snapshot.val().email;
+                            let userNumber = snapshot.val().phone;
+                            let CollarType = snapshot.val().collar;
+                            let JobRole = snapshot.val().jobType;
+                            let UserRequirements = snapshot.val().description;
+
+                            dataMap.set("name", userName);
+                            dataMap.set("lastname", lastName);
+                            dataMap.set("email", userEmail);
+                            dataMap.set("phone", userNumber);
+                            dataMap.set("collar", CollarType);
+                            dataMap.set("jobType", JobRole);
+                            dataMap.set("description", UserRequirements);
+
+                            pushDataToUI(dataMap, index)
+                        }
+                    }else{
+                        alert("Contact Admin");
+                    }
+                }).catch((error)=>{
+                    console.log(error)
+                });
+            } catch (error) {
+                alert("No Connection");
+                return null;
+            }
+            console.log(employeeAll)
+
+        }
+
+        function fetchDetailsFromCloud(index){
+            console.log(`Fetching details from Cloud`)
+            if(changeFlag == 0){
+                prev = 0;
+                changeFlag = 1
+            }
+            if((prev == 0) || (prev != index)){
+                initializeStatValues()
+                for (let i=prev; i<index; i++){
+                    fetchData(i)
+                }
+                prev = index;
+            }
+        }
+
+        // const chatButton = document.getElementById("chat-button");
+        // const chatContainer = document.getElementById("chatContainer");
+        // const minimizeButton = document.getElementById("minimize-button");
+        // const chatInput = document.getElementById("chat-input");
+        // const chatMessages = document.getElementById("messages");
+        // const sendButton = document.getElementById("SentButton");
+
+        // const API_KEY = "AIzaSyBEWbGKJ5tOFjTdfbZ8wRMz1G5DyLV5U9E";
+
+        // const genAI = new GoogleGenerativeAI(API_KEY);
+
+        // async function runGemini(query) {
+        //     const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+        //     const prompt = `
+        //     You are a helpful assistant. 
+        //     Always explain answers clearly.
+        //     Avoid highlighting text and bullet points
+        //     User query: ${query}
+        //     `;
+
+        //     const result = await model.generateContent(prompt);
+        //     const response = await result.response;
+        //     return response.text();
+        // }
+
+        // // Open and close chat window
+        // if (chatButton) {
+        //     chatButton.addEventListener("click", function () {
+        //         chatContainer.classList.add("open");
+        //         chatButton.classList.add("clicked");
+        //     });
+        // }
+
+        // if (minimizeButton) {
+        //     minimizeButton.addEventListener("click", function () {
+        //         chatContainer.classList.remove("open");
+        //         chatButton.classList.remove("clicked");
+        //     });
+        // }
+
+        // function createMessage(message, isUser = true) {
+        //     const newMessage = document.createElement('div');
+        //     newMessage.classList.add(isUser ? 'sentText' : 'botText');
+        //     newMessage.textContent = message;
+        //     chatMessages.appendChild(newMessage);
+        //     return newMessage;
+        // }
+
+
+        // async function chatbotResponse(userMessage) {
+        //     try {
+        //         let answer = await runGemini(userMessage);
+        //         console.log(answer)
+        //         const botMessage = createMessage(answer, false);
+        //         botMessage.scrollIntoView();
+        //     } catch (err) {
+        //         console.error(err);
+        //         output.textContent = "Error: " + err.message;
+        //     }
+        // }
+
+        // chatInput.addEventListener("keypress", function (event) {
+        //     if (event.keyCode === 13) {
+        //         const userMessage = chatInput.value;
+        //         if (userMessage.trim()) {
+        //             chatInput.value = "";
+        //             const userMessageElement = createMessage(userMessage);
+        //             userMessageElement.scrollIntoView();
+        //             chatbotResponse(userMessage);
+        //         }
+        //     }
+        // });
+
+        function openFormPopup(mode, dataObj) {
+            // Hide all forms initially
+            document.getElementById("applicationForm").style.display = "none";
+            document.getElementById("employerForm").style.display = "none";
+            document.getElementById("contactForm").style.display = "none";
+
+            // Show modal
+            const modal = document.getElementById("jobSeekerModal");
+            modal.style.display = "block";
+
+            // Close icon handler
+            const closeBtn = document.getElementById("close_btn");
+            closeBtn.onclick = function () {
+                modal.style.display = "none";
+            };
+
+            const closeBtn1 = document.getElementById("close_btn1");
+            closeBtn1.onclick = function () {
+                modal.style.display = "none";
+            };
+
+            // Close modal when clicking outside modal content
+            modal.onclick = function (event) {
+                // If the click target is the modal (background), close it
+                if (event.target === modal) {
+                    modal.style.display = "none";
+                }
+            };
+
+            // Select the right form and map the data
+            let formId = "";
+            switch (mode.toLowerCase()) {
+                case "employee":
+                    formId = "applicationForm";
+                    break;
+                case "employer":
+                    formId = "employerForm";
+                    break;
+                case "contact":
+                    formId = "contactForm";
+                    break;
+                default:
+                    console.warn("Unknown form mode:", mode);
+                    return;
+            }
+
+            // Show selected form
+            const form = document.getElementById(formId);
+            form.style.display = "block";
+
+            // Fill the form with data (including special handling for radios)
+            for (const key in dataObj) {
+
+                if (key === "passportIncluded") {
+                    let passportText = document.getElementById("passportStatus");
+                    if (dataObj[key] == "yes"){
+                        passportText.innerHTML = `Passport is attached in the Support File`
+                        passportText.style.color = `green`
+                        continue;
+                    } else{
+                        passportText.innerHTML = `Passport is not attached in the Support File`
+                        passportText.style.color = `red`
+                        continue;
+                    }
+                }
+                
+                console.log(`The key is ${key}`)
+                const inputEl = document.getElementById(key);
+                if (inputEl) {
+                    const tag = inputEl.tagName.toLowerCase();
+                    if (tag === "input") {
+                        inputEl.value = dataObj[key];
+                    }  else if (tag === "select") {
+                        const valueToSet = dataObj[key];
+                        let hasOption = Array.from(inputEl.options).some(option => option.value === valueToSet);
+
+                        if (!hasOption) {
+                            // Add the missing option
+                            const newOption = document.createElement("option");
+                            newOption.value = valueToSet;
+                            newOption.textContent = valueToSet;
+                            inputEl.appendChild(newOption);
+                        }
+
+                        inputEl.value = valueToSet;
+                    } else if (tag === "textarea") {
+                        inputEl.textContent = dataObj[key];
+                    } else {
+                        console.warn("Unhandled input type:", tag, "for ID:", key);
+                    }
+                } else {
+                    console.warn(`Element with ID '${key}' not found.`);
+                }
+            }
+        }
+
+        let auth = localStorage.getItem("logged")
+        console.log(`The value of auth is ${auth}`)
+        if(auth == "false"){
+            location.replace('index.html')
+        }
+
+        logOutBtn.addEventListener('click',()=>{
+            localStorage.setItem("logged",false)
+            location.replace("index.html")
+        })
+
+        setInterval(fetchIndexFromCloud,2000)
+        setInterval(selectListener,2000)
+        setInterval(rowListener,2000)
+
+
+
+        // Chart
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const trigger = document.getElementById('analyticsWindow');
+  const modal = document.getElementById('analyticsModal');
+  const closeBtn = modal.querySelector('.analytics-close');
+  const ctx = document.getElementById('analyticsChartCanvas');
+
+  const statEmployeesEl = document.getElementById('statEmployees');
+  const statEmployersEl = document.getElementById('statEmployers');
+  const statContactsEl = document.getElementById('statContacts');
+  const statTotalEl = document.getElementById('statTotal');
+
+  let chartInstance = null;
+
+  function readValuesFromPage() {
+    const safe = id => {
+      try {
+        const el = document.getElementById(id);
+        return el ? Number(el.textContent.replace(/[^\d.-]/g,'')) || 0 : 0;
+      } catch { return 0; }
+    };
+    return {
+      employees: safe('employeesTag') || 0,
+      employers: safe('employersTag') || 0,
+      contacts:  safe('contactTag') || 0,
+    };
+  }
+
+  function openModalAndRender() {
+    modal.style.display = 'flex';
+
+    requestAnimationFrame(() => {
+      const vals = readValuesFromPage();
+      statEmployeesEl.textContent = vals.employees;
+      statEmployersEl.textContent = vals.employers;
+      statContactsEl.textContent = vals.contacts;
+      statTotalEl.textContent = vals.employees + vals.employers + vals.contacts;
+
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: 'bar',  // <-- CHANGED
+        data: {
+          labels: ['Employees', 'Employers', 'Contact Requests'],
+          datasets: [{
+            label: 'User Count',
+            data: [vals.employees, vals.employers, vals.contacts],
+            backgroundColor: ['#00E396', '#FEB019', '#FF4560'],
+            borderColor: '#0B5844',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `${context.label}: ${context.parsed.y} users`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { color: '#fff', stepSize: 5 }
+            },
+            x: {
+              ticks: { color: '#fff' }
+            }
+          }
+        }
+      });
+    });
+  }
+
+  trigger?.addEventListener('click', (e) => {
+    e.preventDefault();
+    openModalAndRender();
+  });
+
+  closeBtn.addEventListener('click', () => modal.style.display = 'none');
+  modal.addEventListener('click', e => { if (e.target === modal) modal.style.display = 'none'; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.style.display = 'none'; });
+});
+
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+  const trigger = document.getElementById('helpCenterTrigger');
+  const modal = document.getElementById('helpCenterModal');
+  const closeBtn = modal.querySelector('.help-center-close');
+
+  trigger.addEventListener('click', () => modal.style.display = 'flex');
+
+  closeBtn.addEventListener('click', () => modal.style.display = 'none');
+
+  modal.addEventListener('click', e => {
+    if(e.target === modal) modal.style.display = 'none';
+  });
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') modal.style.display = 'none';
+  });
+});
+    </script>
+
+    <script>
+                // Disable right-click context menu
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        // Disable specific key combinations
+        document.addEventListener('keydown', function(e) {
+            // Prevent F12, Ctrl+Shift+I/J/C/U, Ctrl+S, Ctrl+U, Ctrl+P, Ctrl+Shift+C, Ctrl+Shift+J
+            if (
+                e.keyCode === 123 || // F12
+                (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) || // Ctrl+Shift+I/J/C
+                (e.ctrlKey && (e.keyCode === 83 || e.keyCode === 85 || e.keyCode === 80)) // Ctrl+S/U/P
+            ) {
+                e.preventDefault();
+            }
+        });
+
+        // Disable page print
+        window.addEventListener("beforeprint", function(e) {
+            alert("Printing is disabled on this webpage.");
+            e.preventDefault();
+        });
+
+        // Try to block dragging (saving images etc.)
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+        });
+
+        // Additional — block copy
+        document.addEventListener('copy', function(e) {
+            e.preventDefault();
+            alert('Copying is disabled on this page.');
+        });
+    </script>
+    
+</body>
+</html>
